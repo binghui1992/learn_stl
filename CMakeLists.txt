@@ -16,4 +16,5 @@ endif()
 
 # ========== 添加所有子工程 ==========
 add_subdirectory(static_template_member)
+add_subdirectory(partial_specialization)
 
