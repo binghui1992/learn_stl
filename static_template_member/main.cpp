@@ -8,8 +8,8 @@ public:
 };
 
 // 为 static data members 进行定义（配置内存），并设置初值
-int testClass<int>::_data = 1;
-int testClass<char>::_data = 2;
+template<> int testClass<int>::_data = 1;
+template<> int testClass<char>::_data = 2;
 
 int main() {
   // 以下，CB4表现不佳，没有接受初值设定
