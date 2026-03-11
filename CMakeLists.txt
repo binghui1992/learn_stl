@@ -22,4 +22,5 @@ add_subdirectory(limited_default_templates)
 add_subdirectory(non_type_tmpl_param)
 add_subdirectory(explicit_specialization)
 add_subdirectory(temporary_object)
+add_subdirectory(custom_allocator)
 
