@@ -65,11 +65,11 @@ public:
   };
 
   // hint used for locality. ref.[Austern],p189
-  pointer allocate(size_type n, const void* hint=0) {
+  pointer allocate(size_type n, const void* /*hint*/=0) {
     return _allocate((difference_type)n, (pointer)0);
   }
 
-  void deallocate(pointer p, size_type n) { _deallocate(p); }
+  void deallocate(pointer p, size_type /*n*/) { _deallocate(p); }
 
   void construct(pointer p, const T& value) {
     _construct(p, value);

@@ -14,6 +14,15 @@ if(WIN32)
   link_libraries(DbgHelp.lib)
 endif()
 
+# ==============================
+# 全局开启最高警告 + 警告视为错误（所有子项目都生效）
+# ==============================
+if(MSVC)
+  add_compile_options(/W4 /WX /utf-8)
+else()
+  add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+endif()
+
 # ========== 添加所有子工程 ==========
 add_subdirectory(static_template_member)
 add_subdirectory(partial_specialization)

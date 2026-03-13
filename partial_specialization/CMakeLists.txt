@@ -2,9 +2,9 @@
 project(partial_specialization LANGUAGES CXX)
 
 # 生成可执行文件
-add_executable(partial_specialization main.cpp)
+add_executable(${PROJECT_NAME} main.cpp)
 
-set_target_properties(partial_specialization PROPERTIES
+set_target_properties(${PROJECT_NAME} PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
 )
 
