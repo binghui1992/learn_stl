@@ -24,4 +24,5 @@ add_subdirectory(explicit_specialization)
 add_subdirectory(temporary_object)
 add_subdirectory(custom_allocator)
 add_subdirectory(in_class_static_const_integer_ini)
+add_subdirectory(opt_overload_inc_dec_deref)
 
