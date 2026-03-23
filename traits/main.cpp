@@ -1,6 +1,6 @@
 #include "mylist-iter.h"
 #include <iostream>
-
+#include <vld.h>
 
 template <class T>
 struct iterator {
@@ -9,6 +9,10 @@ struct iterator {
   iterator(T* p = 0) : ptr(p) { }
   T& operator*() { return *ptr; }
   T* operator->() const { return ptr; }
+  
+  // 错误的设计，因为迭代器不负责释放内存，另外如果拷贝迭代器，很可能造成重复释放内存而导致崩溃
+  // 最佳实践是手动释放内存
+  // ~MyIter() { delete ptr; }
 };
 
 template <class Iter>
@@ -22,6 +26,12 @@ typename Iter::value_type func(Iter iter) {  // 这里必须加上typename，因
 int main() {
   iterator<int> ite(new int(8));
   std::cout << func(ite) << std::endl;  // 输出：8
+  delete ite.ptr;  // 手动释放内存，迭代器不要使用RAII管理内存。另外这里是"."，而不是"->"，因为"."是访问迭代器本身（MyIter）的成员，"->"是访问迭代器指向对象（ptr）的成员
+
+  // 以下会报错，因为func()只支持定义了value_type的迭代器，而不支持原生指针（迭代器实际上是针对原生指针的一层封装，功能上类似）
+  //int* ptr = new int(8);
+  //std::cout << func(ptr) std::endl;  // 输出：8
+  //delete ptr;
   return 0;
 }
 

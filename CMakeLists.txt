@@ -23,6 +23,37 @@ else()
   add_compile_options(-Wall -Wextra -Wpedantic -Werror)
 endif()
 
+option(USE_VLD "Enable Visual Leak Detector" ON)
+if (MSVC AND USE_VLD)
+    set(VLD_ROOT "" CACHE PATH "Path to Visual Leak Detector")
+
+    if (VLD_ROOT)
+        add_library(vld INTERFACE)
+
+        target_include_directories(vld INTERFACE
+            "${VLD_ROOT}/include"
+        )
+
+        if (CMAKE_SIZEOF_VOID_P EQUAL 8)
+            set(VLD_LIB_DIR "${VLD_ROOT}/lib/Win64")
+        else()
+            set(VLD_LIB_DIR "${VLD_ROOT}/lib/Win32")
+        endif()
+
+        target_link_directories(vld INTERFACE
+            "${VLD_LIB_DIR}"
+        )
+
+        target_link_libraries(vld INTERFACE
+            $<$<CONFIG:Debug>:vld>
+        )
+
+        target_compile_definitions(vld INTERFACE
+            USE_VLD
+        )
+    endif()
+endif()
+
 # ========== 添加所有子工程 ==========
 add_subdirectory(static_template_member)
 add_subdirectory(partial_specialization)
