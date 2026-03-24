@@ -40,13 +40,19 @@ if (MSVC AND USE_VLD)
             set(VLD_LIB_DIR "${VLD_ROOT}/lib/Win32")
         endif()
 
-        target_link_directories(vld INTERFACE
-            "${VLD_LIB_DIR}"
+        find_library(VLD_LIBRARY
+            NAMES vld
+            HINTS "${VLD_LIB_DIR}"
+            NO_DEFAULT_PATH
         )
 
-        target_link_libraries(vld INTERFACE
-            $<$<CONFIG:Debug>:vld>
-        )
+        if (VLD_LIBRARY)
+            target_link_libraries(vld INTERFACE
+                $<$<CONFIG:Debug>:${VLD_LIBRARY}>
+            )
+        else()
+            message(WARNING "VLD library not found in ${VLD_LIB_DIR}")
+        endif()
 
         target_compile_definitions(vld INTERFACE
             USE_VLD
