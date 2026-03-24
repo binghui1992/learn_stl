@@ -28,9 +28,9 @@ if (MSVC AND USE_VLD)
     set(VLD_ROOT "" CACHE PATH "Path to Visual Leak Detector")
 
     if (VLD_ROOT)
-        add_library(vld INTERFACE)
+        add_library(vld_interface INTERFACE)
 
-        target_include_directories(vld INTERFACE
+        target_include_directories(vld_interface INTERFACE
             "${VLD_ROOT}/include"
         )
 
@@ -40,15 +40,15 @@ if (MSVC AND USE_VLD)
             set(VLD_LIB_DIR "${VLD_ROOT}/lib/Win32")
         endif()
 
-        target_link_directories(vld INTERFACE
+        target_link_directories(vld_interface INTERFACE
             "${VLD_LIB_DIR}"
         )
 
-        target_link_libraries(vld INTERFACE
+        target_link_libraries(vld_interface INTERFACE
             $<$<CONFIG:Debug>:vld>
         )
 
-        target_compile_definitions(vld INTERFACE
+        target_compile_definitions(vld_interface INTERFACE
             USE_VLD
         )
     endif()
