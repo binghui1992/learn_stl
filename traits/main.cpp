@@ -1,11 +1,13 @@
 #include <iostream>
+#if defined(_MSC_VER) && defined(USE_VLD)
 #include <vld.h>
+#endif
 
 template <class T>
 struct iterator {
   typedef T value_type;
   T* ptr;
-  iterator(T* p = 0) : ptr(p) { }
+  iterator(T* p = nullptr) : ptr(p) { }
   T& operator*() { return *ptr; }
   T* operator->() const { return ptr; }
   
